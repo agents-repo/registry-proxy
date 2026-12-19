@@ -38,7 +38,7 @@ runs:
             exit 1
             ;;
         esac
-        corepack prepare "$PACKAGE_MANAGER" --activate
+        "$NODE_BIN/corepack" prepare "$PACKAGE_MANAGER" --activate
         PINNED_NPM_VERSION="${PACKAGE_MANAGER#npm@}"
         PINNED_NPM_VERSION="${PINNED_NPM_VERSION%%+*}"
         ACTUAL_NPM_VERSION="$(npm --version)"
