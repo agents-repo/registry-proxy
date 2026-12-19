@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/github/license/agents-repo/registry-proxy) ![PR baseline checks](https://github.com/agents-repo/registry-proxy/actions/workflows/pr-baseline.yml/badge.svg?event=pull_request) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=agents-repo_registry-proxy&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=agents-repo_registry-proxy) ![Release](https://img.shields.io/github/v/release/agents-repo/registry-proxy?sort=semver) ![Stars](https://img.shields.io/github/stars/agents-repo/registry-proxy?style=flat) <!-- markdownlint-disable-line MD013 -->
 
-![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?style=flat&logo=conventionalcommits&logoColor=white) ![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg) ![Top language](https://img.shields.io/github/languages/top/agents-repo/registry-proxy) ![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=flat&logo=nodedotjs&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat&logo=cloudflare&logoColor=white) <!-- markdownlint-disable-line MD013 -->
+![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?style=flat&logo=conventionalcommits&logoColor=white) ![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg) ![Top language](https://img.shields.io/github/languages/top/agents-repo/registry-proxy) ![Node.js](https://img.shields.io/badge/Node.js-26-339933?style=flat&logo=nodedotjs&logoColor=white) ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat&logo=cloudflare&logoColor=white) <!-- markdownlint-disable-line MD013 -->
 
 ---
 
@@ -12,15 +12,17 @@ Cloudflare Worker proxy for files in the GitHub repository agents-repo/registry 
 
 Use pinned runtime versions for consistent local and CI behavior.
 
-- Node.js: `24.18.0` (`.nvmrc` and `.node-version`)
+- Node.js: `26.15.1` (`.nvmrc` and `.node-version`)
 - npm: `12.0.1` (`packageManager` in `package.json`)
 
 Setup:
 
 ```bash
 nvm use
-corepack enable npm
-corepack prepare npm@12.0.1 --activate
+NODE_BIN="$(dirname "$(command -v node)")"
+"$NODE_BIN/npm" install -g corepack@0.37.0 && hash -r
+"$NODE_BIN/corepack" enable --install-directory "$NODE_BIN" npm
+"$NODE_BIN/corepack" prepare npm@12.0.1 --activate
 node --version
 npm --version
 npm ci
@@ -43,7 +45,7 @@ npm install-scripts approve <name>@<version>
 
 Expected version output before continuing:
 
-- Node.js: `v24.18.0`
+- Node.js: `v26.15.1`
 - npm: `12.0.1`
 
 If npm still resolves to a different version, ensure Corepack-managed npm is active in your shell before running project scripts.
