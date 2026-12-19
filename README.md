@@ -19,8 +19,10 @@ Setup:
 
 ```bash
 nvm use
-corepack enable npm
-corepack prepare npm@12.0.1 --activate
+NODE_BIN="$(dirname "$(command -v node)")"
+"$NODE_BIN/npm" install -g corepack@0.37.0 && hash -r
+"$NODE_BIN/corepack" enable --install-directory "$NODE_BIN" npm
+"$NODE_BIN/corepack" prepare npm@12.0.1 --activate
 node --version
 npm --version
 npm ci
